@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solving Riddles — Science &amp; Biology Tutoring</title>
+  <!-- Tailwind CSS for responsive layout and utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    // Configure Tailwind theme tokens with a warm neutral stone palette and muted sage accent
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            stonewarm: {
+              50: '#faf9f6',
+              100: '#f3f0ea',
+              200: '#e6e1d6',
+              300: '#d4cdc0',
+              600: '#5c5852',
+              700: '#3f3c38',
+              800: '#272522',
+              900: '#191816',
+            },
+            sage: {
+              50: '#f2f5f2',
+              100: '#e1e8e1',
+              200: '#c3d1c4',
+              600: '#4b6b52',
+              700: '#3b5641',
+              800: '#2f4534',
+            }
+          },
+          boxShadow: {
+            soft: '0 10px 30px -12px rgba(25, 24, 22, 0.08)',
+            card: '0 4px 20px -6px rgba(25, 24, 22, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #faf9f6;
+      color: #191816;
+    }
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-in {
+      animation: fadeSlideIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-stonewarm-50 text-stonewarm-900 antialiased selection:bg-sage-100 selection:text-sage-800">
+
+  <!-- Top Zero-Cost Architecture Strip -->
+  <div class="bg-stonewarm-900 text-stonewarm-100 border-b border-stonewarm-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-start sm:items-center gap-2.5">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-sage-600/25 text-sage-100 border border-sage-200/25 shrink-0">
+          $0 / Month Stack
+        </span>
+        <p class="text-stonewarm-200 leading-snug">
+          Free static hosting + <strong class="text-white font-semibold">Google Apps Script</strong> + Google Calendar &amp; Meet — email workflow via <a href="mailto:ridlerr@staff.myhcdsb.org" class="underline text-white font-medium">ridlerr@staff.myhcdsb.org</a>.
+        </p>
+      </div>
+      <a href="#booking" class="text-sage-100 hover:text-white font-medium underline underline-offset-4 shrink-0 p-1">
+        Request a session
+      </a>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stonewarm-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-stonewarm-800 to-sage-700 flex items-center justify-center text-white shadow-sm group-hover:scale-[1.02] transition-transform">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-bold text-lg tracking-tight text-stonewarm-900">Solving</span>
+          <span class="font-bold text-lg tracking-tight text-sage-700"> Riddles</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stonewarm-600">
+        <a href="#courses" class="hover:text-sage-700 transition-colors py-2">Courses &amp; Rates</a>
+        <a href="#booking" class="hover:text-sage-700 transition-colors py-2">Schedule &amp; Book</a>
+        <a href="#simulator" class="hover:text-sage-700 transition-colors py-2">Confirmation Preview</a>
+      </nav>
+
+      <a href="#booking" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-sm font-semibold shadow-sm transition-colors">
+        Book a Session
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-stonewarm-100/80 via-white to-stonewarm-50 pt-10 pb-14 sm:pt-14 sm:pb-20 border-b border-stonewarm-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-100 text-sage-800 border border-sage-200 text-xs sm:text-sm font-semibold">
+              <span class="w-2 h-2 rounded-full bg-sage-600"></span>
+              10 Year Ontario Certified High School Science Teacher | Biology &amp; AP Biology Specialist
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-stonewarm-900 leading-[1.12]">
+              Focused 1-on-1 online science &amp; biology tutoring with clear explanations.
+            </h1>
+
+            <!-- Concise Bio -->
+            <p class="text-base sm:text-lg text-stonewarm-600 leading-relaxed max-w-2xl">
+              Experienced Ontario high school science teacher specializing in SBI3U, SBI4U, and AP Biology with a strong grasp of the Ontario curriculum. I break down complex science concepts into clear, manageable explanations while building critical thinking, problem-solving, study skills, and exam confidence in supportive 1-on-1 online sessions.
+            </p>
+
+            <!-- Rates & 5-Hour Promo Banner -->
+            <div class="rounded-2xl bg-stonewarm-100 border border-stonewarm-300/90 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-card">
+              <div class="space-y-1">
+                <div class="inline-flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-stonewarm-900 text-white text-xs font-semibold">
+                    $60 / Hour (60-Min 1-on-1)
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-sage-700 text-white text-xs font-semibold">
+                    5-Hour Package: $250 (Save $50)
+                  </span>
+                </div>
+                <p class="text-sm sm:text-base font-bold text-stonewarm-900 pt-0.5">
+                  $60 per 60-minute session or $250 for a 5-hour package — save $50 off the $300 regular rate.
+                </p>
+                <p class="text-xs text-stonewarm-600">
+                  Mondays &amp; Wednesdays, 3:45 PM – 6:00 PM (America/Toronto) • Email: <a href="mailto:ridlerr@staff.myhcdsb.org" class="font-semibold text-stonewarm-800 underline">ridlerr@staff.myhcdsb.org</a>
+                </p>
+              </div>
+              <a href="#booking" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-stonewarm-900 hover:bg-stonewarm-800 text-white text-xs sm:text-sm font-semibold shrink-0 transition-colors">
+                Choose a Time
+              </a>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
+              <a href="#booking" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-sage-700 hover:bg-sage-800 text-white font-semibold text-base shadow-soft transition-all">
+                Request a Tutoring Session
+              </a>
+              <a href="#simulator" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white hover:bg-stonewarm-100 text-stonewarm-800 border border-stonewarm-300 font-semibold text-base transition-all">
+                Preview Confirmation Flow
+              </a>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 pt-3 max-w-lg border-t border-stonewarm-200 text-left">
+              <div>
+                <p class="text-xl sm:text-2xl font-bold text-stonewarm-900">$60 / hr</p>
+                <p class="text-xs sm:text-sm text-stonewarm-600">60-min 1-on-1 online</p>
+              </div>
+              <div>
+                <p class="text-xl sm:text-2xl font-bold text-stonewarm-900">$250 / 5h</p>
+                <p class="text-xs sm:text-sm text-stonewarm-600">Save $50 vs. $300</p>
+              </div>
+              <div>
+                <p class="text-xl sm:text-2xl font-bold text-sage-700">Mon &amp; Wed</p>
+                <p class="text-xs sm:text-sm text-stonewarm-600">3:45 PM – 6:00 PM</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Workflow Summary Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-2xl border border-stonewarm-200 shadow-soft p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between border-b border-stonewarm-100 pb-3.5">
+                <div>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-sage-700">Email &amp; Google Meet Workflow</span>
+                  <h2 class="text-base font-bold text-stonewarm-900">How Appointments Are Confirmed</h2>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-sage-50 text-sage-800 border border-sage-200">
+                  60-Min Sessions
+                </span>
+              </div>
+
+              <ol class="space-y-3.5 text-sm">
+                <li class="flex gap-3 items-start p-3 rounded-xl bg-stonewarm-50 border border-stonewarm-200/70">
+                  <span class="w-6 h-6 rounded-full bg-stonewarm-800 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <div>
+                    <p class="font-semibold text-stonewarm-900">Select a Mon/Wed Time (3:45–6:00 PM)</p>
+                    <p class="text-stonewarm-600 text-xs mt-0.5">Pick a 60-minute slot or enter a custom date &amp; start time within the window.</p>
+                  </div>
+                </li>
+                <li class="flex gap-3 items-start p-3 rounded-xl bg-stonewarm-50 border border-stonewarm-200/70">
+                  <span class="w-6 h-6 rounded-full bg-stonewarm-800 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <div>
+                    <p class="font-semibold text-stonewarm-900">Email Alert Sent to ridlerr@staff.myhcdsb.org</p>
+                    <p class="text-stonewarm-600 text-xs mt-0.5">Your request posts to Google Apps Script and emails confirmation &amp; decline links.</p>
+                  </div>
+                </li>
+                <li class="flex gap-3 items-start p-3 rounded-xl bg-sage-50 border border-sage-200">
+                  <span class="w-6 h-6 rounded-full bg-sage-700 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+                  <div>
+                    <p class="font-semibold text-stonewarm-900">Google Meet Link &amp; Confirmation Emailed</p>
+                    <p class="text-stonewarm-600 text-xs mt-0.5">Approving creates a Google Calendar event with a live Google Meet link and emails the parent.</p>
+                  </div>
+                </li>
+              </ol>
+
+              <div class="pt-2 border-t border-stonewarm-100 text-xs text-stonewarm-600">
+                <p>Questions &amp; bookings via email only: <a href="mailto:ridlerr@staff.myhcdsb.org" class="font-semibold text-stonewarm-800 underline">ridlerr@staff.myhcdsb.org</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses, Specialties & Rates Section -->
+    <section id="courses" class="py-14 sm:py-16 bg-white border-b border-stonewarm-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <span class="text-xs font-bold uppercase tracking-wider text-sage-700">Courses &amp; Specialties</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-stonewarm-900 mt-1">Grade 9–10 Science &amp; Grade 11–12 / AP Biology</h2>
+            <p class="text-stonewarm-600 mt-2 text-sm sm:text-base">
+              All sessions are <strong>1-on-1 online for 60 minutes</strong>. Standard rate is <strong>$60/hour</strong>, or choose the <strong>5-Hour Package for $250 (Save $50)</strong>.
+            </p>
+          </div>
+          <div class="rounded-xl bg-sage-50 border border-sage-200 px-4 py-3 text-xs sm:text-sm text-sage-800 max-w-md">
+            <strong class="font-bold text-sage-900">Rates:</strong> <strong>$60 / 60-min session</strong> • <strong>5-Hour Package: $250 (Save $50</strong> vs. $300).
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="rounded-2xl border border-stonewarm-200 bg-stonewarm-50/70 hover:bg-white hover:shadow-card transition-all p-6 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-stonewarm-200/80 text-stonewarm-800 flex items-center justify-center font-bold text-base mb-4">
+                ⚗
+              </div>
+              <h3 class="font-bold text-stonewarm-900 text-lg">Grade 9–10 General Science</h3>
+              <p class="text-xs font-semibold text-sage-700 mt-0.5">Ontario Curriculum • 60-Min 1-on-1 Online</p>
+              <p class="text-sm text-stonewarm-600 mt-3 leading-relaxed">
+                Foundational science concepts, lab skills, structured problem-solving, and test preparation tailored to Grade 9 and Grade 10 learners.
+              </p>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-stonewarm-200/80 flex items-center justify-between text-xs font-semibold text-stonewarm-800">
+              <span>$60 / 60-min session</span>
+              <span class="text-sage-700">5h = $250 (Save $50)</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-stonewarm-200 bg-stonewarm-50/70 hover:bg-white hover:shadow-card transition-all p-6 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-sage-100 text-sage-800 flex items-center justify-center font-bold text-base mb-4">
+                🧬
+              </div>
+              <h3 class="font-bold text-stonewarm-900 text-lg">Grade 11–12 &amp; AP Biology</h3>
+              <p class="text-xs font-semibold text-sage-700 mt-0.5">SBI3U, SBI4U &amp; Advanced Placement</p>
+              <p class="text-sm text-stonewarm-600 mt-3 leading-relaxed">
+                Dedicated support for SBI3U, SBI4U, and AP Biology—turning complex units, free-response reasoning, and exam expectations into clear steps.
+              </p>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-stonewarm-200/80 flex items-center justify-between text-xs font-semibold text-stonewarm-800">
+              <span>$60 / 60-min session</span>
+              <span class="text-sage-700">5h = $250 (Save $50)</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-stonewarm-200 bg-stonewarm-50/70 hover:bg-white hover:shadow-card transition-all p-6 flex flex-col justify-between">
+            <div>
+              <div class="w-10 h-10 rounded-xl bg-stonewarm-200/80 text-stonewarm-800 flex items-center justify-center font-bold text-base mb-4">
+                🔬
+              </div>
+              <h3 class="font-bold text-stonewarm-900 text-lg">Biology Topic Specialties</h3>
+              <p class="text-xs font-semibold text-sage-700 mt-0.5">10-Year Certified Science Teacher</p>
+              <p class="text-sm text-stonewarm-600 mt-3 leading-relaxed">
+                Focused coaching in <strong>cell biology</strong>, <strong>genetics</strong>, <strong>molecular biology</strong>, <strong>biochemistry</strong>, <strong>evolution</strong>, <strong>anatomy</strong>, and <strong>human physiology</strong>.
+              </p>
+            </div>
+            <div class="mt-5 pt-3.5 border-t border-stonewarm-200/80 flex items-center justify-between text-xs font-semibold text-stonewarm-800">
+              <span>$60 / 60-min session</span>
+              <span class="text-sage-700">5h = $250 (Save $50)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Schedule & Booking Request Section -->
+    <section id="booking" class="py-14 sm:py-18 bg-stonewarm-50 border-b border-stonewarm-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sage-700">Schedule &amp; Session Request</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-stonewarm-900 mt-1">Mondays &amp; Wednesdays • 3:45 PM – 6:00 PM</h2>
+            <p class="text-stonewarm-600 mt-1.5 text-sm sm:text-base max-w-2xl">
+              Select a 60-minute session time within the <strong>3:45 PM – 6:00 PM</strong> window on Monday or Wednesday, or enter a custom date &amp; start time. Submitting posts directly to your Google Apps Script backend and emails <strong class="text-stonewarm-800">ridlerr@staff.myhcdsb.org</strong>.
+            </p>
+          </div>
+          <div class="text-xs font-medium bg-white px-4 py-2.5 rounded-xl border border-stonewarm-200 self-start text-stonewarm-700">
+            Time Zone: <strong>America/Toronto (EST)</strong> • 60-Min Sessions
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left 7 Columns: Interactive Slot Picker -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-stonewarm-200 shadow-card p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-stonewarm-100">
+              <div>
+                <h3 class="font-bold text-stonewarm-900 text-lg">Quick-Pick 60-Minute Slots</h3>
+                <p class="text-xs text-stonewarm-500">Click a slot to fill the upcoming Monday or Wednesday date &amp; start time</p>
+              </div>
+              <button
+                type="button"
+                onclick="focusCustomTime()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-stonewarm-300 bg-stonewarm-100 text-stonewarm-800 hover:bg-stonewarm-200/70 transition-colors"
+              >
+                <span>Enter Custom Date &amp; Time</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Monday Column -->
+              <div class="rounded-xl border border-stonewarm-200 bg-stonewarm-50/60 p-3.5 space-y-2.5">
+                <p class="text-xs font-bold text-stonewarm-800 border-b border-stonewarm-200/80 pb-1.5">Mondays (3:45 PM – 6:00 PM)</p>
+                <div class="space-y-2">
+                  <button
+                    type="button"
+                    data-slot-btn="mon-1545"
+                    onclick="applyPresetSlot(1, '15:45', 'Monday • 3:45 PM – 4:45 PM', 'mon-1545')"
+                    class="slot-pill w-full text-left px-3 py-2.5 rounded-xl border border-stonewarm-900 bg-stonewarm-900 text-white text-xs font-medium flex items-center justify-between transition-all"
+                  >
+                    <span>3:45 PM – 4:45 PM</span>
+                    <span class="text-[11px] font-semibold text-stonewarm-200">Selected</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-slot-btn="mon-1645"
+                    onclick="applyPresetSlot(1, '16:45', 'Monday • 4:45 PM – 5:45 PM', 'mon-1645')"
+                    class="slot-pill w-full text-left px-3 py-2.5 rounded-xl border border-sage-200 bg-sage-50/70 hover:bg-sage-100 text-stonewarm-800 text-xs font-medium flex items-center justify-between transition-all"
+                  >
+                    <span>4:45 PM – 5:45 PM</span>
+                    <span class="text-[11px] font-semibold text-sage-700">Available</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-slot-btn="mon-1500"
+                    onclick="applyPresetSlot(1, '17:00', 'Monday • 5:00 PM – 6:00 PM', 'mon-1500')"
+                    class="slot-pill w-full text-left px-3 py-2.5 rounded-xl border border-sage-200 bg-sage-50/70 hover:bg-sage-100 text-stonewarm-800 text-xs font-medium flex items-center justify-between transition-all"
+                  >
+                    <span>5:00 PM – 6:00 PM</span>
+                    <span class="text-[11px] font-semibold text-sage-700">Available</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Wednesday Column -->
+              <div class="rounded-xl border border-stonewarm-200 bg-stonewarm-50/60 p-3.5 space-y-2.5">
+                <p class="text-xs font-bold text-stonewarm-800 border-b border-stonewarm-200/80 pb-1.5">Wednesdays (3:45 PM – 6:00 PM)</p>
+                <div class="space-y-2">
+                  <button
+                    type="button"
+                    data-slot-btn="wed-1545"
+                    onclick="applyPresetSlot(3, '15:45', 'Wednesday • 3:45 PM – 4:45 PM', 'wed-1545')"
+                    class="slot-pill w-full text-left px-3 py-2.5 rounded-xl border border-sage-200 bg-sage-50/70 hover:bg-sage-100 text-stonewarm-800 text-xs font-medium flex items-center justify-between transition-all"
+                  >
+                    <span>3:45 PM – 4:45 PM</span>
+                    <span class="text-[11px] font-semibold text-sage-700">Available</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-slot-btn="wed-1645"
+                    onclick="applyPresetSlot(3, '16:45', 'Wednesday • 4:45 PM – 5:45 PM', 'wed-1645')"
+                    class="slot-pill w-full text-left px-3 py-2.5 rounded-xl border border-sage-200 bg-sage-50/70 hover:bg-sage-100 text-stonewarm-800 text-xs font-medium flex items-center justify-between transition-all"
+                  >
+                    <span>4:45 PM – 5:45 PM</span>
+                    <span class="text-[11px] font-semibold text-sage-700">Available</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-slot-btn="wed-1700"
+                    onclick="applyPresetSlot(3, '17:00', 'Wednesday • 5:00 PM – 6:00 PM', 'wed-1700')"
+                    class="slot-pill w-full text-left px-3 py-2.5 rounded-xl border border-sage-200 bg-sage-50/70 hover:bg-sage-100 text-stonewarm-800 text-xs font-medium flex items-center justify-between transition-all"
+                  >
+                    <span>5:00 PM – 6:00 PM</span>
+                    <span class="text-[11px] font-semibold text-sage-700">Available</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-stonewarm-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-stonewarm-600">
+              <span>All correspondence via <a href="mailto:ridlerr@staff.myhcdsb.org" class="font-semibold text-stonewarm-900 underline">ridlerr@staff.myhcdsb.org</a>.</span>
+              <span class="font-semibold text-sage-800">$60/hr • 5-Hour Package $250 (Save $50)</span>
+            </div>
+          </div>
+
+          <!-- Right 5 Columns: Booking Form Wired to Apps Script Web App -->
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-stonewarm-200 shadow-card p-5 sm:p-6">
+            <h3 class="font-bold text-stonewarm-900 text-lg mb-1">Request a 60-Minute Session</h3>
+            <p class="text-xs text-stonewarm-500 mb-4">
+              Sends your request to Google Apps Script and notifies <strong class="text-stonewarm-700">ridlerr@staff.myhcdsb.org</strong>.
+            </p>
+
+            <!-- Form Status Feedback -->
+            <div id="booking-feedback" class="hidden mb-4 p-3.5 rounded-xl text-sm border animate-fade-in" role="status" aria-live="polite"></div>
+
+            <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="parentName" class="block text-xs font-semibold text-stonewarm-700 mb-1">Parent / Guardian Name *</label>
+                  <input
+                    type="text"
+                    id="parentName"
+                    name="parentName"
+                    required
+                    placeholder="Sarah Bennett"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-stonewarm-300 text-sm focus:outline-none focus:ring-2 focus:ring-sage-600"
+                  />
+                </div>
+                <div>
+                  <label for="parentEmail" class="block text-xs font-semibold text-stonewarm-700 mb-1">Parent Email *</label>
+                  <input
+                    type="email"
+                    id="parentEmail"
+                    name="parentEmail"
+                    required
+                    placeholder="sarah.bennett@example.com"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-stonewarm-300 text-sm focus:outline-none focus:ring-2 focus:ring-sage-600"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="studentName" class="block text-xs font-semibold text-stonewarm-700 mb-1">Student Name *</label>
+                  <input
+                    type="text"
+                    id="studentName"
+                    name="studentName"
+                    required
+                    placeholder="Liam Bennett"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-stonewarm-300 text-sm focus:outline-none focus:ring-2 focus:ring-sage-600"
+                  />
+                </div>
+                <div>
+                  <label for="gradeLevel" class="block text-xs font-semibold text-stonewarm-700 mb-1">Grade / Course *</label>
+                  <select
+                    id="gradeLevel"
+                    name="gradeLevel"
+                    required
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-stonewarm-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sage-600"
+                  >
+                    <option value="Grade 9–10 General Science">Grade 9–10 General Science</option>
+                    <option value="Grade 11 Biology (SBI3U)">Grade 11 Biology (SBI3U)</option>
+                    <option value="Grade 12 Biology (SBI4U)">Grade 12 Biology (SBI4U)</option>
+                    <option value="AP Biology">AP Biology</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="subject" class="block text-xs font-semibold text-stonewarm-700 mb-1">Subject / Topic Focus *</label>
+                  <select
+                    id="subject"
+                    name="subject"
+                    required
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-stonewarm-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sage-600"
+                  >
+                    <option value="General Science (Grades 9–10)">General Science (Grades 9–10)</option>
+                    <option value="Biology — SBI3U / SBI4U / AP">Biology — SBI3U / SBI4U / AP</option>
+                    <option value="Cell Biology & Biochemistry">Cell Biology &amp; Biochemistry</option>
+                    <option value="Genetics & Molecular Biology">Genetics &amp; Molecular Biology</option>
+                    <option value="Evolution, Anatomy & Physiology">Evolution, Anatomy &amp; Physiology</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="packageType" class="block text-xs font-semibold text-stonewarm-700 mb-1">Rate or Package</label>
+                  <select
+                    id="packageType"
+                    name="packageType"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-stonewarm-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sage-600"
+                  >
+                    <option value="Single 60-Min Session ($60)">Single 60-Min Session ($60)</option>
+                    <option value="5-Hour Package: $250 (Save $50 vs. $300)">5-Hour Package: $250 (Save $50 vs. $300)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Mon/Wed 3:45 PM - 6:00 PM Date & Start Time -->
+              <div class="p-3.5 rounded-xl bg-stonewarm-50 border border-stonewarm-200 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-semibold uppercase tracking-wide text-stonewarm-700">Requested Session Date &amp; Start Time</span>
+                  <span id="slot-preview-label" class="text-xs font-semibold text-sage-800">Monday • 3:45 PM – 4:45 PM</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="sessionDate" class="block text-xs font-medium text-stonewarm-700 mb-1">Date (Mon or Wed) *</label>
+                    <input
+                      type="date"
+                      id="sessionDate"
+                      name="date"
+                      required
+                      onchange="syncDateTimePreview()"
+                      class="w-full px-3 py-2 rounded-lg border border-stonewarm-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sage-600"
+                    />
+                  </div>
+                  <div>
+                    <label for="startTime" class="block text-xs font-medium text-stonewarm-700 mb-1">Start Time (3:45–5:00 PM) *</label>
+                    <input
+                      type="time"
+                      id="startTime"
+                      name="startTime"
+                      value="15:45"
+                      min="15:45"
+                      max="17:00"
+                      required
+                      onchange="syncDateTimePreview()"
+                      class="w-full px-3 py-2 rounded-lg border border-stonewarm-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sage-600"
+                    />
+                  </div>
+                </div>
+                <p class="text-[11px] text-stonewarm-500">
+                  60-minute sessions run Mondays &amp; Wednesdays between 3:45 PM and 6:00 PM.
+                </p>
+              </div>
+
+              <div>
+                <label for="notes" class="block text-xs font-semibold text-stonewarm-700 mb-1">Topics, Upcoming Tests, or Goals</label>
+                <textarea
+                  id="notes"
+                  name="notes"
+                  rows="3"
+                  placeholder="Share unit topics, test dates, or whether you are interested in the 5-hour package ($250, save $50)."
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-stonewarm-300 text-sm focus:outline-none focus:ring-2 focus:ring-sage-600"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                id="submit-booking-btn"
+                class="w-full py-3 px-5 rounded-xl bg-sage-700 hover:bg-sage-800 disabled:opacity-60 text-white font-semibold text-sm shadow-sm transition-all"
+              >
+                Send Booking Request
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Tutor Inbox & Confirmation Simulator -->
+    <section id="simulator" class="py-14 sm:py-18 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-stonewarm-900 text-white rounded-2xl p-5 sm:p-7 mb-8 shadow-soft">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1.5 max-w-3xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-stonewarm-800 text-stonewarm-200 border border-stonewarm-700 text-xs font-semibold">
+                <span>INTERACTIVE CONFIRMATION PREVIEW</span>
+                <span>•</span>
+                <span>Email Alert → Approval → Google Meet Link</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">
+                Tutor Inbox &amp; Google Meet Preview
+              </h2>
+              <p class="text-stonewarm-300 text-sm leading-relaxed">
+                Real form submissions POST to your Google Apps Script Web App and email <strong class="text-white">ridlerr@staff.myhcdsb.org</strong>. Use this local preview below to inspect pending vs. confirmed requests and sample Google Meet confirmation emails.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="resetSimulator()"
+              class="px-4 py-2.5 rounded-xl bg-stonewarm-800 hover:bg-stonewarm-700 text-stonewarm-100 text-xs sm:text-sm font-medium border border-stonewarm-700 transition-colors shrink-0 self-start lg:self-auto"
+            >
+              Reset Sample Preview
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Queue Column -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-stonewarm-900 text-lg">
+                Requests Queue <span id="sim-pending-badge" class="ml-1.5 inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-stonewarm-200 text-stonewarm-900">1 Pending</span>
+              </h3>
+              <span class="text-xs text-stonewarm-500">Click any item to preview its emails</span>
+            </div>
+            <div id="sim-queue" class="space-y-4"></div>
+          </div>
+
+          <!-- Email Previews Column -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="rounded-2xl border border-stonewarm-200 bg-stonewarm-50 p-5 shadow-card">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-stonewarm-800">Tutor Alert Email</span>
+                <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-white border border-stonewarm-200 text-stonewarm-600">ridlerr@staff.myhcdsb.org</span>
+              </div>
+              <div id="sim-tutor-email" class="bg-white rounded-xl border border-stonewarm-200 p-4 text-xs space-y-2"></div>
+            </div>
+
+            <div class="rounded-2xl border border-sage-200 bg-sage-50/60 p-5 shadow-card">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider text-sage-800">Parent Confirmation Email</span>
+                <span id="sim-parent-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-white border border-sage-200 text-sage-800">Pending</span>
+              </div>
+              <div id="sim-parent-email" class="bg-white rounded-xl border border-sage-200 p-4 text-xs space-y-2.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-stonewarm-100 border-t border-stonewarm-200 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs sm:text-sm text-stonewarm-600">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-bold text-stonewarm-900">Solving Riddles</span>
+          <span>•</span>
+          <span>$60 / 60-Min Session</span>
+          <span>•</span>
+          <span>5-Hour Package: $250 (Save $50)</span>
+        </div>
+        <p class="text-xs text-stonewarm-500">
+          Email only: <a href="mailto:ridlerr@staff.myhcdsb.org" class="font-medium text-stonewarm-800 underline">ridlerr@staff.myhcdsb.org</a> • Mon &amp; Wed 3:45 PM – 6:00 PM
+        </p>
+      </div>
+      <div class="text-xs text-stonewarm-500">
+        1-on-1 Online Science &amp; Biology Tutoring
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Google Apps Script Web App endpoint wired to Solving Riddles booking requests
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbztIJ_HpnuIhABnmeS0tTvKRj9CVuwjly_06VY2mNuVE8AsQoeFdcMuYuc9hm-LMEbQCg/exec';
+    const TUTOR_EMAIL = 'ridlerr@staff.myhcdsb.org';
+
+    const defaultSimItems = [
+      {
+        id: 'sim-1',
+        parentName: 'Claire Moreau',
+        parentEmail: 'claire.moreau@example.com',
+        studentName: 'Owen Moreau',
+        gradeLevel: 'Grade 12 Biology (SBI4U)',
+        subject: 'Genetics & Molecular Biology',
+        packageType: '5-Hour Package: $250 (Save $50 vs. $300)',
+        date: '',
+        startTime: '15:45',
+        slotLabel: 'Monday • 3:45 PM – 4:45 PM',
+        notes: 'Looking for support on molecular genetics and exam prep; interested in the 5-hour package ($250, save $50).',
+        status: 'pending',
+        meetLink: null
+      },
+      {
+        id: 'sim-2',
+        parentName: 'Nadia Hussain',
+        parentEmail: 'nadia.hussain@example.com',
+        studentName: 'Zara Hussain',
+        gradeLevel: 'AP Biology',
+        subject: 'Cell Biology & Biochemistry',
+        packageType: 'Single 60-Min Session ($60)',
+        date: '',
+        startTime: '16:45',
+        slotLabel: 'Wednesday • 4:45 PM – 5:45 PM',
+        notes: 'Reviewing cellular respiration and enzyme kinetics.',
+        status: 'confirmed',
+        meetLink: 'https://meet.google.com/srq-mnbv-xzt'
+      }
+    ];
+
+    let simItems = JSON.parse(JSON.stringify(defaultSimItems));
+    let activeSimId = 'sim-1';
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    /**
+     * Returns the next upcoming date (YYYY-MM-DD) for dayOfWeek (1 = Mon, 3 = Wed).
+     */
+    function getNextWeekdayIso(dayOfWeek) {
+      const now = new Date();
+      const date = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const diff = (dayOfWeek - date.getDay() + 7) % 7;
+      date.setDate(date.getDate() + diff);
+      const yyyy = date.getFullYear();
+      const mm = String(date.getMonth() + 1).padStart(2, '0');
+      const dd = String(date.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    /**
+     * Formats an HH:mm 24-hour string (e.g., "15:45") into a 12-hour label and +60m end label.
+     */
+    function formatWindowFromStartTime(startTimeStr) {
+      const parts = String(startTimeStr || '15:45').split(':');
+      const startH = parseInt(parts[0], 10) || 15;
+      const startM = parseInt(parts[1], 10) || 45;
+      const totalStart = startH * 60 + startM;
+      const totalEnd = totalStart + 60;
+
+      const to12h = (mins) => {
+        const h24 = Math.floor(mins / 60);
+        const m = mins % 60;
+        const suffix = h24 >= 12 ? 'PM' : 'AM';
+        const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+        return `${h12}:${String(m).padStart(2, '0')} ${suffix}`;
+      };
+
+      return `${to12h(totalStart)} – ${to12h(totalEnd)}`;
+    }
+
+    function applyPresetSlot(dayOfWeek, startTime24, labelText, btnKey) {
+      const dateInput = document.getElementById('sessionDate');
+      const timeInput = document.getElementById('startTime');
+      if (dateInput) dateInput.value = getNextWeekdayIso(dayOfWeek);
+      if (timeInput) timeInput.value = startTime24;
+
+      document.querySelectorAll('.slot-pill').forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-slot-btn') === btnKey;
+        const badge = btn.querySelector('span:last-child');
+        if (isCurrent) {
+          btn.className = 'slot-pill w-full text-left px-3 py-2.5 rounded-xl border border-stonewarm-900 bg-stonewarm-900 text-white text-xs font-medium flex items-center justify-between transition-all';
+          if (badge) {
+            badge.textContent = 'Selected';
+            badge.className = 'text-[11px] font-semibold text-stonewarm-200';
+          }
+        } else {
+          btn.className = 'slot-pill w-full text-left px-3 py-2.5 rounded-xl border border-sage-200 bg-sage-50/70 hover:bg-sage-100 text-stonewarm-800 text-xs font-medium flex items-center justify-between transition-all';
+          if (badge) {
+            badge.textContent = 'Available';
+            badge.className = 'text-[11px] font-semibold text-sage-700';
+          }
+        }
+      });
+
+      const previewEl = document.getElementById('slot-preview-label');
+      if (previewEl) previewEl.textContent = labelText;
+    }
+
+    function focusCustomTime() {
+      const dateInput = document.getElementById('sessionDate');
+      if (dateInput) {
+        dateInput.focus();
+      }
+    }
+
+    function syncDateTimePreview() {
+      const dateVal = document.getElementById('sessionDate')?.value || '';
+      const timeVal = document.getElementById('startTime')?.value || '15:45';
+      const previewEl = document.getElementById('slot-preview-label');
+      if (!previewEl) return;
+
+      const winStr = formatWindowFromStartTime(timeVal);
+      if (dateVal) {
+        const d = new Date(`${dateVal}T12:00:00`);
+        const dayName = d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+        previewEl.textContent = `${dayName} • ${winStr}`;
+      } else {
+        previewEl.textContent = winStr;
+      }
+    }
+
+    function showFeedback(htmlMessage, isSuccess) {
+      const box = document.getElementById('booking-feedback');
+      if (!box) return;
+      box.classList.remove('hidden', 'bg-sage-50', 'text-sage-900', 'border-sage-200', 'bg-red-50', 'text-red-900', 'border-red-200');
+      if (isSuccess) {
+        box.classList.add('bg-sage-50', 'text-sage-900', 'border-sage-200');
+      } else {
+        box.classList.add('bg-red-50', 'text-red-900', 'border-red-200');
+      }
+      box.innerHTML = htmlMessage;
+    }
+
+    /**
+     * Submits the booking request payload to the deployed Google Apps Script Web App URL.
+     */
+    async function handleBookingSubmit(event) {
+      event.preventDefault();
+
+      const submitBtn = document.getElementById('submit-booking-btn');
+      const parentName = document.getElementById('parentName')?.value.trim() || '';
+      const parentEmail = document.getElementById('parentEmail')?.value.trim() || '';
+      const studentName = document.getElementById('studentName')?.value.trim() || '';
+      const gradeLevel = document.getElementById('gradeLevel')?.value.trim() || '';
+      const subject = document.getElementById('subject')?.value.trim() || '';
+      const packageType = document.getElementById('packageType')?.value.trim() || 'Single 60-Min Session ($60)';
+      const date = document.getElementById('sessionDate')?.value.trim() || '';
+      const startTime = document.getElementById('startTime')?.value.trim() || '';
+      const notes = document.getElementById('notes')?.value.trim() || '';
+
+      const payload = {
+        parentName,
+        parentEmail,
+        studentName,
+        gradeLevel,
+        subject,
+        packageType,
+        date,
+        startTime,
+        notes
+      };
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending Request...';
+      }
+
+      try {
+        // Send as text/plain to avoid CORS preflight issues with Google Apps Script Web Apps
+        const response = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+        if (!result || !result.ok) {
+          throw new Error((result && result.error) || 'Could not submit booking request.');
+        }
+
+        const winLabel = formatWindowFromStartTime(startTime);
+        const newPreviewItem = {
+          id: result.requestId || `req-${Date.now()}`,
+          parentName,
+          parentEmail,
+          studentName,
+          gradeLevel,
+          subject,
+          packageType,
+          date,
+          startTime,
+          slotLabel: result.slot || `${date} • ${winLabel}`,
+          notes: notes || 'None provided',
+          status: 'pending',
+          meetLink: null
+        };
+
+        simItems.unshift(newPreviewItem);
+        activeSimId = newPreviewItem.id;
+        renderSimulator();
+
+        showFeedback(
+          `Request submitted (<strong>${escapeHtml(newPreviewItem.id)}</strong>) and emailed to <strong>${escapeHtml(TUTOR_EMAIL)}</strong>. Once confirmed, a Google Meet link will be generated and sent to <strong>${escapeHtml(parentEmail)}</strong>.`,
+          true
+        );
+
+        document.getElementById('parentName').value = '';
+        document.getElementById('parentEmail').value = '';
+        document.getElementById('studentName').value = '';
+        document.getElementById('notes').value = '';
+      } catch (err) {
+        showFeedback(
+          `Could not submit booking request: <strong>${escapeHtml(err.message)}</strong>. Please verify your date is a Monday or Wednesday between 3:45 PM and 6:00 PM or email <a href="mailto:${escapeHtml(TUTOR_EMAIL)}" class="underline">${escapeHtml(TUTOR_EMAIL)}</a>.`,
+          false
+        );
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Booking Request';
+        }
+      }
+    }
+
+    function generateSampleMeetLink() {
+      const chars = 'abcdefghijklmnopqrstuvwxyz';
+      const chunk = (n) => Array.from({ length: n }, () => chars[Math.floor(Math.random() * chars.length)]).join('');
+      return `https://meet.google.com/${chunk(3)}-${chunk(4)}-${chunk(3)}`;
+    }
+
+    function simConfirm(id) {
+      const item = simItems.find((x) => x.id === id);
+      if (!item) return;
+      item.status = 'confirmed';
+      if (!item.meetLink) item.meetLink = generateSampleMeetLink();
+      activeSimId = item.id;
+      renderSimulator();
+    }
+
+    function simDecline(id) {
+      const item = simItems.find((x) => x.id === id);
+      if (!item) return;
+      item.status = 'declined';
+      item.meetLink = null;
+      activeSimId = item.id;
+      renderSimulator();
+    }
+
+    function resetSimulator() {
+      simItems = JSON.parse(JSON.stringify(defaultSimItems));
+      activeSimId = 'sim-1';
+      renderSimulator();
+    }
+
+    function renderSimulator() {
+      const queueEl = document.getElementById('sim-queue');
+      const badgeEl = document.getElementById('sim-pending-badge');
+      const tutorBox = document.getElementById('sim-tutor-email');
+      const parentBox = document.getElementById('sim-parent-email');
+      const parentBadge = document.getElementById('sim-parent-badge');
+      if (!queueEl || !tutorBox || !parentBox) return;
+
+      const pendingCount = simItems.filter((x) => x.status === 'pending').length;
+      if (badgeEl) badgeEl.textContent = `${pendingCount} Pending`;
+
+      queueEl.innerHTML = simItems.map((item) => {
+        const selectedClass = item.id === activeSimId
+          ? 'border-sage-700 ring-2 ring-sage-100 bg-white'
+          : 'border-stonewarm-200 bg-white hover:border-stonewarm-300';
+
+        const statusChip = item.status === 'confirmed'
+          ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sage-100 text-sage-800">Confirmed • Meet Ready</span>'
+          : item.status === 'declined'
+            ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-stonewarm-200 text-stonewarm-700">Declined</span>'
+            : '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-stonewarm-200 text-stonewarm-900">Pending</span>';
+
+        const meetRow = item.status === 'confirmed' && item.meetLink
+          ? `<div class="mt-3 p-3 rounded-xl bg-sage-50 border border-sage-200 text-xs">
+               <span class="font-bold text-sage-900 block mb-0.5">Sample Google Meet Link</span>
+               <a href="${escapeHtml(item.meetLink)}" target="_blank" rel="noopener noreferrer" class="font-semibold text-sage-800 underline break-all">${escapeHtml(item.meetLink)}</a>
+             </div>`
+          : '';
+
+        const actions = item.status === 'pending'
+          ? `<div class="mt-3.5 pt-3 border-t border-stonewarm-100 flex flex-wrap gap-2">
+               <button type="button" onclick="event.stopPropagation(); simConfirm('${item.id}')" class="px-3.5 py-2 rounded-xl bg-sage-700 hover:bg-sage-800 text-white text-xs font-semibold transition-colors">
+                 Preview Confirm &amp; Meet Link
+               </button>
+               <button type="button" onclick="event.stopPropagation(); simDecline('${item.id}')" class="px-3.5 py-2 rounded-xl bg-white hover:bg-stonewarm-100 text-stonewarm-700 border border-stonewarm-300 text-xs font-medium transition-colors">
+                 Preview Decline
+               </button>
+             </div>`
+          : '';
+
+        return `
+          <div onclick="activeSimId='${item.id}'; renderSimulator();" class="rounded-2xl border p-5 shadow-card cursor-pointer transition-all ${selectedClass}">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h4 class="font-bold text-stonewarm-900 text-base">${escapeHtml(item.studentName)} <span class="text-xs font-normal text-stonewarm-500">(${escapeHtml(item.gradeLevel)})</span></h4>
+                <p class="text-xs text-stonewarm-500 mt-0.5">Parent: <strong class="text-stonewarm-700">${escapeHtml(item.parentName)}</strong> • ${escapeHtml(item.parentEmail)}</p>
+              </div>
+              ${statusChip}
+            </div>
+            <p class="mt-2.5 text-xs font-semibold text-stonewarm-800 bg-stonewarm-50 border border-stonewarm-200 rounded-lg px-3 py-2">
+              ${escapeHtml(item.slotLabel)} • ${escapeHtml(item.subject)} • ${escapeHtml(item.packageType)}
+            </p>
+            <p class="mt-2 text-xs text-stonewarm-600">${escapeHtml(item.notes)}</p>
+            ${meetRow}
+            ${actions}
+          </div>
+        `;
+      }).join('');
+
+      const active = simItems.find((x) => x.id === activeSimId) || simItems[0];
+      if (!active) return;
+
+      tutorBox.innerHTML = `
+        <div class="border-b border-stonewarm-100 pb-2 space-y-1">
+          <p><span class="text-stonewarm-400">To:</span> <strong>${escapeHtml(TUTOR_EMAIL)}</strong></p>
+          <p><span class="text-stonewarm-400">Subject:</span> <strong>[Solving Riddles] Session Request — ${escapeHtml(active.studentName)}</strong></p>
+        </div>
+        <p class="text-stonewarm-700 leading-relaxed">
+          Parent <strong>${escapeHtml(active.parentName)}</strong> (${escapeHtml(active.parentEmail)}) requested a 60-minute session for <strong>${escapeHtml(active.studentName)}</strong> (${escapeHtml(active.gradeLevel)} — ${escapeHtml(active.subject)}) on <strong>${escapeHtml(active.slotLabel)}</strong> (${escapeHtml(active.packageType)}).
+        </p>
+        <p class="text-stonewarm-600 bg-stonewarm-50 p-2.5 rounded-lg border border-stonewarm-200/70 italic">“${escapeHtml(active.notes)}”</p>
+      `;
+
+      if (active.status === 'confirmed' && active.meetLink) {
+        if (parentBadge) parentBadge.textContent = 'Meet Link Ready';
+        parentBox.innerHTML = `
+          <div class="border-b border-stonewarm-100 pb-2 space-y-1">
+            <p><span class="text-stonewarm-400">From:</span> ${escapeHtml(TUTOR_EMAIL)}</p>
+            <p><span class="text-stonewarm-400">To:</span> <strong>${escapeHtml(active.parentEmail)}</strong></p>
+          </div>
+          <p class="text-stonewarm-700 leading-relaxed">
+            Hi ${escapeHtml(active.parentName)}, your 60-minute online session for <strong>${escapeHtml(active.studentName)}</strong> is confirmed for <strong>${escapeHtml(active.slotLabel)}</strong>.
+          </p>
+          <div class="p-3 rounded-xl bg-stonewarm-50 border border-stonewarm-200 space-y-1">
+            <p class="text-stonewarm-500">Google Meet Link:</p>
+            <a href="${escapeHtml(active.meetLink)}" target="_blank" rel="noopener noreferrer" class="font-bold text-sage-800 underline break-all">${escapeHtml(active.meetLink)}</a>
+          </div>
+        `;
+      } else if (active.status === 'declined') {
+        if (parentBadge) parentBadge.textContent = 'Declined';
+        parentBox.innerHTML = `
+          <div class="border-b border-stonewarm-100 pb-2 space-y-1">
+            <p><span class="text-stonewarm-400">From:</span> ${escapeHtml(TUTOR_EMAIL)}</p>
+            <p><span class="text-stonewarm-400">To:</span> <strong>${escapeHtml(active.parentEmail)}</strong></p>
+          </div>
+          <p class="text-stonewarm-700 leading-relaxed">
+            Hi ${escapeHtml(active.parentName)}, <strong>${escapeHtml(active.slotLabel)}</strong> is unavailable. Please reply to ${escapeHtml(TUTOR_EMAIL)} to pick another Monday or Wednesday time (3:45 PM – 6:00 PM).
+          </p>
+        `;
+      } else {
+        if (parentBadge) parentBadge.textContent = 'Awaiting Approval';
+        parentBox.innerHTML = `
+          <div class="border-b border-stonewarm-100 pb-2 space-y-1">
+            <p><span class="text-stonewarm-400">To:</span> <strong>${escapeHtml(active.parentEmail)}</strong></p>
+            <p><span class="text-stonewarm-400">Status:</span> Pending confirmation from ${escapeHtml(TUTOR_EMAIL)}</p>
+          </div>
+          <p class="text-stonewarm-600 leading-relaxed">
+            Once confirmed, the parent receives the session details and Google Meet link for <strong>${escapeHtml(active.studentName)}</strong> (${escapeHtml(active.slotLabel)}).
+          </p>
+        `;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const dateInput = document.getElementById('sessionDate');
+      if (dateInput && !dateInput.value) {
+        dateInput.value = getNextWeekdayIso(1);
+      }
+      syncDateTimePreview();
+      renderSimulator();
+    });
+  </script>
+</body>
+</html>
