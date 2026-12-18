@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solving Riddles — Online Science &amp; Biology Tutoring</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-alt: #efece4;
+      --ink: #1e2421;
+      --muted: #58625c;
+      --line: #dcd6c9;
+      --accent: #2f5d46;
+      --accent-ink: #ffffff;
+      --accent-soft: #e6efe9;
+      --danger-soft: #f3e8e6;
+      --danger-ink: #7d362d;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 22px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .eyebrow {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.7rem, 3.5vw, 2.35rem);
+      line-height: 1.15;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      max-width: 72ch;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .badge {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .card h2, .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .price-row:last-child { border-bottom: 0; }
+
+    .price-val {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1.08rem;
+    }
+
+    /* Weekly Calendar */
+    .week-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .week-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .week-label {
+      font-weight: 700;
+      font-size: 1.05rem;
+      min-width: 190px;
+      text-align: center;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 13px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+      padding: 11px 18px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #244937;
+      border-color: #244937;
+    }
+
+    .week-days {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(110px, 1fr));
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .day-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 11px;
+      text-align: left;
+      min-height: 82px;
+    }
+
+    .day-btn.is-selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .day-name {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .day-date {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .day-status {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .day-status.none {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .slots-panel {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .slots-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .slot-btn {
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+
+    .slot-btn.selected {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .slot-btn.unavailable {
+      background: var(--danger-soft);
+      color: var(--danger-ink);
+      border-color: #e4cbc6;
+      text-decoration: line-through;
+    }
+
+    /* Booking Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      font: inherit;
+      font-weight: 400;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    textarea { min-height: 88px; resize: vertical; }
+
+    .full { grid-column: 1 / -1; }
+
+    .status-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      display: none;
+    }
+
+    .status-box.show { display: block; }
+    .status-box.ok { background: var(--accent-soft); border-color: #b7d0c1; color: #1b3d2c; }
+    .status-box.err { background: var(--danger-soft); border-color: #e4cbc6; color: var(--danger-ink); }
+
+    footer {
+      margin-top: 26px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Solving Riddles &bull; 1-on-1 Online Science Tutoring</div>
+      <h1>Clear, Patient Science &amp; Biology Support</h1>
+      <p class="lead">
+        Taught by an Ontario Certified High School Science Teacher specializing in Grades 9–10 General Science,
+        SBI3U, SBI4U, and AP Biology. Regular sessions run Mondays &amp; Wednesdays (4:00–7:00 PM EST),
+        with occasional holiday openings.
+      </p>
+      <div class="badges">
+        <span class="badge">Mondays &amp; Wednesdays: 4:00–7:00 PM EST</span>
+        <span class="badge">60-Min Sessions &bull; Google Meet</span>
+        <span class="badge">Contact: ridlerr@staff.myhcdsb.org</span>
+      </div>
+    </header>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>Rates &amp; Packages</h2>
+        <div class="price-row">
+          <span>Single 60-Minute Session</span>
+          <span class="price-val">$60 CAD</span>
+        </div>
+        <div class="price-row">
+          <span>5-Hour Bundle (save $50)</span>
+          <span class="price-val">$250 CAD</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Need Another Date?</h2>
+        <p class="muted" style="margin: 0;">
+          Use the arrows below to browse one week at a time—starting with our holiday openings on
+          <strong>Dec 21–23, 2026</strong>. If you need a time outside the listed schedule, email
+          <a href="mailto:ridlerr@staff.myhcdsb.org">ridlerr@staff.myhcdsb.org</a>.
+        </p>
+      </section>
+    </div>
+
+    <section class="card" style="margin-bottom: 22px;">
+      <div class="week-header">
+        <div>
+          <h2 style="margin: 0;">Weekly Availability</h2>
+          <div class="muted" id="weekSubtext">Loading live availability...</div>
+        </div>
+        <div class="week-nav">
+          <button type="button" id="prevWeekBtn" aria-label="Previous week">&larr; Prev Week</button>
+          <div class="week-label" id="weekLabel">Dec 21 – 27, 2026</div>
+          <button type="button" id="nextWeekBtn" aria-label="Next week">Next Week &rarr;</button>
+        </div>
+      </div>
+
+      <div class="week-days" id="weekDays"></div>
+
+      <div class="slots-panel">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:center;">
+          <strong id="selectedDateHeading">Select a day</strong>
+          <span class="muted" id="slotNotice">Confirmed bookings show as Unavailable.</span>
+        </div>
+        <div class="slots-grid" id="slotsGrid"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Request a Session</h2>
+      <p class="muted" style="margin-top: 0;">
+        Requests are reviewed by email before a Google Meet link is sent. No student or parent details are ever displayed publicly.
+      </p>
+
+      <form id="bookingForm">
+        <div class="form-grid">
+          <label>
+            Selected Date (EST)
+            <input type="date" id="dateInput" name="date" required />
+          </label>
+          <label>
+            Selected Time Slot
+            <select id="timeSelect" name="startTime" required>
+              <option value="">Choose an available slot above</option>
+            </select>
+          </label>
+          <label>
+            Parent / Guardian Name
+            <input type="text" name="parentName" required />
+          </label>
+          <label>
+            Parent / Guardian Email
+            <input type="email" name="parentEmail" required />
+          </label>
+          <label>
+            Student Name
+            <input type="text" name="studentName" required />
+          </label>
+          <label>
+            Grade / Course
+            <select name="gradeLevel" required>
+              <option value="Grade 9-10 Science">Grade 9–10 General Science</option>
+              <option value="SBI3U (Grade 11 Biology)">SBI3U (Grade 11 Biology)</option>
+              <option value="SBI4U (Grade 12 Biology)">SBI4U (Grade 12 Biology)</option>
+              <option value="AP Biology">AP Biology</option>
+            </select>
+          </label>
+          <label>
+            Package
+            <select name="packageType">
+              <option value="Single 60-Min Session ($60)">Single 60-Min Session ($60)</option>
+              <option value="5-Hour Bundle ($250 - save $50)">5-Hour Bundle ($250 — save $50)</option>
+            </select>
+          </label>
+          <label class="full">
+            Topics / Goals (optional)
+            <textarea name="notes" placeholder="Lab prep, unit test review, cellular respiration, genetics..."></textarea>
+          </label>
+        </div>
+
+        <div style="margin-top: 16px;">
+          <button type="submit" class="btn-primary" id="submitBtn">Send Session Request</button>
+        </div>
+
+        <div class="status-box" id="statusBox" role="status"></div>
+      </form>
+    </section>
+
+    <footer>
+      Solving Riddles &bull; <a href="mailto:ridlerr@staff.myhcdsb.org">ridlerr@staff.myhcdsb.org</a>
+    </footer>
+  </div>
+
+  <script>
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbztIJ_HpnuIhABnmeS0tTvKRj9CVuwjly_06VY2mNuVE8AsQoeFdcMuYuc9hm-LMEbQCg/exec";
+    const INITIAL_MONDAY = "2026-12-21"; // Starts on Dec 21-23 holiday week
+
+    let weekStartDate = parseIsoDate(INITIAL_MONDAY);
+    let selectedDateStr = INITIAL_MONDAY;
+    let selectedStartTime = "";
+    const weekCache = new Map(); // dateStr -> slots[]
+
+    const weekDaysEl = document.getElementById("weekDays");
+    const weekLabelEl = document.getElementById("weekLabel");
+    const weekSubtextEl = document.getElementById("weekSubtext");
+    const selectedDateHeadingEl = document.getElementById("selectedDateHeading");
+    const slotNoticeEl = document.getElementById("slotNotice");
+    const slotsGridEl = document.getElementById("slotsGrid");
+    const dateInputEl = document.getElementById("dateInput");
+    const timeSelectEl = document.getElementById("timeSelect");
+    const statusBoxEl = document.getElementById("statusBox");
+    const formEl = document.getElementById("bookingForm");
+
+    function parseIsoDate(iso) {
+      const [y, m, d] = iso.split("-").map(Number);
+      return new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+    }
+
+    function toIsoDate(dateObj) {
+      return dateObj.toISOString().slice(0, 10);
+    }
+
+    function addDays(dateObj, days) {
+      const copy = new Date(dateObj.getTime());
+      copy.setUTCDate(copy.getUTCDate() + days);
+      return copy;
+    }
+
+    function fallbackSlotsForDate(dateStr) {
+      const dow = parseIsoDate(dateStr).getUTCDay();
+      if (dow === 1 || dow === 3) {
+        return [
+          { startTime: "16:00", label: "4:00 PM – 5:00 PM EST", available: true },
+          { startTime: "17:00", label: "5:00 PM – 6:00 PM EST", available: true },
+          { startTime: "18:00", label: "6:00 PM – 7:00 PM EST", available: true }
+        ];
+      }
+      return [];
+    }
+
+    async function fetchSlotsForDate(dateStr) {
+      if (weekCache.has(dateStr)) return weekCache.get(dateStr);
+      try {
+        const res = await fetch(`${WEB_APP_URL}?action=availability&date=${encodeURIComponent(dateStr)}`, {
+          cache: "no-store"
+        });
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.slots)) {
+          weekCache.set(dateStr, data.slots);
+          return data.slots;
+        }
+      } catch (err) {
+        // Safe fallback if network or redirect blocks live fetch
+      }
+      const fallback = fallbackSlotsForDate(dateStr);
+      weekCache.set(dateStr, fallback);
+      return fallback;
+    }
+
+    function formatWeekRange(startObj) {
+      const endObj = addDays(startObj, 6);
+      const optsStart = { month: "short", day: "numeric", timeZone: "UTC" };
+      const optsEnd = { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" };
+      return `${startObj.toLocaleDateString("en-US", optsStart)} – ${endObj.toLocaleDateString("en-US", optsEnd)}`;
+    }
+
+    async function renderWeek() {
+      const days = Array.from({ length: 7 }, (_, i) => addDays(weekStartDate, i));
+      const isoDays = days.map(toIsoDate);
+
+      weekLabelEl.textContent = formatWeekRange(weekStartDate);
+      weekSubtextEl.textContent = "Checking live schedule...";
+      weekDaysEl.innerHTML = "";
+
+      const allSlots = await Promise.all(isoDays.map(fetchSlotsForDate));
+      weekSubtextEl.textContent = "Click any day to view 1-hour EST slots.";
+
+      days.forEach((dObj, idx) => {
+        const iso = isoDays[idx];
+        const slots = allSlots[idx] || [];
+        const openCount = slots.filter(s => s.available).length;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "day-btn" + (iso === selectedDateStr ? " is-selected" : "");
+        btn.innerHTML = `
+          <span class="day-name">${dObj.toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" })}</span>
+          <span class="day-date">${dObj.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}</span>
+          <span class="day-status ${openCount === 0 ? "none" : ""}">
+            ${openCount === 0 ? "No slots" : `${openCount} open`}
+          </span>
+        `;
+        btn.addEventListener("click", () => {
+          selectedDateStr = iso;
+          selectedStartTime = "";
+          dateInputEl.value = iso;
+          renderWeek();
+        });
+        weekDaysEl.appendChild(btn);
+      });
+
+      if (!isoDays.includes(selectedDateStr)) {
+        selectedDateStr = isoDays[0];
+        dateInputEl.value = selectedDateStr;
+      }
+
+      renderSlotsForSelectedDate();
+    }
+
+    function renderSlotsForSelectedDate() {
+      const slots = weekCache.get(selectedDateStr) || [];
+      const dObj = parseIsoDate(selectedDateStr);
+      selectedDateHeadingEl.textContent = dObj.toLocaleDateString("en-US", {
+        weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC"
+      });
+
+      slotsGridEl.innerHTML = "";
+      timeSelectEl.innerHTML = `<option value="">Choose an available slot</option>`;
+
+      if (slots.length === 0) {
+        slotNoticeEl.textContent = "No sessions scheduled this day — email ridlerr@staff.myhcdsb.org to ask.";
+        const p = document.createElement("p");
+        p.className = "muted";
+        p.style.margin = "4px 0 0";
+        p.textContent = "No open slots on this date.";
+        slotsGridEl.appendChild(p);
+        return;
+      }
+
+      slotNoticeEl.textContent = "Confirmed bookings show as Unavailable.";
+
+      slots.forEach(slot => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isSelected = slot.available && slot.startTime === selectedStartTime;
+        btn.className = "slot-btn" + (slot.available ? (isSelected ? " selected" : "") : " unavailable");
+        btn.disabled = !slot.available;
+        btn.textContent = slot.available ? slot.label : `${slot.label} (Unavailable)`;
+
+        if (slot.available) {
+          btn.addEventListener("click", () => {
+            selectedStartTime = slot.startTime;
+            timeSelectEl.value = slot.startTime;
+            renderSlotsForSelectedDate();
+          });
+
+          const opt = document.createElement("option");
+          opt.value = slot.startTime;
+          opt.textContent = slot.label;
+          timeSelectEl.appendChild(opt);
+        }
+
+        slotsGridEl.appendChild(btn);
+      });
+
+      if (selectedStartTime) {
+        timeSelectEl.value = selectedStartTime;
+      }
+    }
+
+    document.getElementById("prevWeekBtn").addEventListener("click", () => {
+      weekStartDate = addDays(weekStartDate, -7);
+      selectedDateStr = toIsoDate(weekStartDate);
+      selectedStartTime = "";
+      dateInputEl.value = selectedDateStr;
+      renderWeek();
+    });
+
+    document.getElementById("nextWeekBtn").addEventListener("click", () => {
+      weekStartDate = addDays(weekStartDate, 7);
+      selectedDateStr = toIsoDate(weekStartDate);
+      selectedStartTime = "";
+      dateInputEl.value = selectedDateStr;
+      renderWeek();
+    });
+
+    dateInputEl.addEventListener("change", () => {
+      if (!dateInputEl.value) return;
+      const picked = parseIsoDate(dateInputEl.value);
+      const dow = (picked.getUTCDay() + 6) % 7; // Monday = 0
+      weekStartDate = addDays(picked, -dow);
+      selectedDateStr = dateInputEl.value;
+      selectedStartTime = "";
+      renderWeek();
+    });
+
+    timeSelectEl.addEventListener("change", () => {
+      selectedStartTime = timeSelectEl.value;
+      renderSlotsForSelectedDate();
+    });
+
+    formEl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusBoxEl.className = "status-box show";
+      statusBoxEl.textContent = "Sending your session request...";
+
+      const fd = new FormData(formEl);
+      const payload = Object.fromEntries(fd.entries());
+
+      try {
+        const res = await fetch(WEB_APP_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          statusBoxEl.className = "status-box show ok";
+          statusBoxEl.textContent = `Request ${data.requestId} received for ${data.slot}. Confirmation and Google Meet details will follow by email.`;
+          formEl.reset();
+          dateInputEl.value = selectedDateStr;
+          selectedStartTime = "";
+          weekCache.delete(selectedDateStr);
+          renderWeek();
+        } else {
+          statusBoxEl.className = "status-box show err";
+          statusBoxEl.textContent = (data && data.error) || "Could not submit that request. Please try another slot.";
+        }
+      } catch (err) {
+        statusBoxEl.className = "status-box show err";
+        statusBoxEl.textContent = "Network error while sending request. Please email ridlerr@staff.myhcdsb.org.";
+      }
+    });
+
+    dateInputEl.value = INITIAL_MONDAY;
+    renderWeek();
+  </script>
+</body>
+</html>
