@@ -310,9 +310,9 @@
   <div class="wrap">
     <header>
       <div class="eyebrow">Solving Riddles &bull; 1-on-1 Online Science Tutoring</div>
-      <h1>Science &amp; Biology Support</h1>
+      <h1>Clear, Patient Science &amp; Biology Support</h1>
       <p class="lead">
-        Taught by an 10 year Ontario Certified High School Science Teacher specializing in Grades 9–10 General Science,
+        Taught by an Ontario Certified High School Science Teacher specializing in Grades 9–10 General Science,
         SBI3U, SBI4U, and AP Biology. Regular sessions run Mondays &amp; Wednesdays (4:00–7:00 PM EST),
         with occasional holiday openings.
       </p>
@@ -439,15 +439,13 @@
     const WEB_APP_URL = "PASTE_YOUR_NEW_WEB_APP_URL_HERE";
     const INITIAL_MONDAY = "2026-12-21";
 
-    // One-off date overrides (24-hour start hours, 60-min slots)
     const DATE_OVERRIDES = {
       "2026-12-21": [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
       "2026-12-22": [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
       "2026-12-23": [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
     };
 
-    // Optional manual blocks: { "2026-12-21": ["10:00"] }
-    const BLOCKED_SLOTS = {};
+    let BLOCKED_SLOTS = {};
 
     let weekStartDate = parseIsoDate(INITIAL_MONDAY);
     let selectedDateStr = INITIAL_MONDAY;
@@ -573,7 +571,7 @@
         return;
       }
 
-      slotNoticeEl.textContent = "Select a 1-hour EST slot below.";
+      slotNoticeEl.textContent = "Confirmed bookings show as Unavailable.";
 
       slots.forEach((slot) => {
         const btn = document.createElement("button");
@@ -600,6 +598,19 @@
       });
 
       if (selectedStartTime) timeSelectEl.value = selectedStartTime;
+    }
+
+    async function loadBlockedSlotsFromSheet() {
+      try {
+        const res = await fetch(`${WEB_APP_URL}?action=blocked`, { cache: "no-store" });
+        const data = await res.json();
+        if (data && data.ok && data.blocked && typeof data.blocked === "object") {
+          BLOCKED_SLOTS = data.blocked;
+        }
+      } catch (err) {
+        // Keep empty if offline; page still renders
+      }
+      renderWeek();
     }
 
     document.getElementById("prevWeekBtn").addEventListener("click", () => {
@@ -653,7 +664,7 @@
           formEl.reset();
           dateInputEl.value = selectedDateStr;
           selectedStartTime = "";
-          renderWeek();
+          loadBlockedSlotsFromSheet();
         } else {
           statusBoxEl.className = "status-box show err";
           statusBoxEl.textContent = (data && data.error) || "Could not submit that request.";
@@ -665,7 +676,7 @@
     });
 
     dateInputEl.value = INITIAL_MONDAY;
-    renderWeek();
+    loadBlockedSlotsFromSheet();
   </script>
 </body>
 </html>
