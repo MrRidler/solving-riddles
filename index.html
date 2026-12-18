@@ -95,7 +95,7 @@
       padding: 22px;
     }
 
-    .card h2, .card h3 {
+    .card h2 {
       margin: 0 0 8px;
       font-size: 1.15rem;
     }
@@ -121,7 +121,6 @@
       font-size: 1.08rem;
     }
 
-    /* Weekly Calendar */
     .week-header {
       display: flex;
       flex-wrap: wrap;
@@ -258,7 +257,6 @@
       text-decoration: line-through;
     }
 
-    /* Booking Form */
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -285,7 +283,6 @@
     }
 
     textarea { min-height: 88px; resize: vertical; }
-
     .full { grid-column: 1 / -1; }
 
     .status-box {
@@ -340,10 +337,10 @@
       </section>
 
       <section class="card">
-        <h2>Need Another Date?</h2>
+        <h2>Weekly Schedule</h2>
         <p class="muted" style="margin: 0;">
-          Use the arrows below to browse one week at a time—starting with our holiday openings on
-          <strong>Dec 21–23, 2026</strong>. If you need a time outside the listed schedule, email
+          Browse one week at a time using the arrows below. Holiday openings on
+          <strong>Dec 21–23, 2026</strong> are shown first. Questions? Email
           <a href="mailto:ridlerr@staff.myhcdsb.org">ridlerr@staff.myhcdsb.org</a>.
         </p>
       </section>
@@ -353,7 +350,7 @@
       <div class="week-header">
         <div>
           <h2 style="margin: 0;">Weekly Availability</h2>
-          <div class="muted" id="weekSubtext">Loading live availability...</div>
+          <div class="muted" id="weekSubtext">Click a day to choose a 1-hour EST slot.</div>
         </div>
         <div class="week-nav">
           <button type="button" id="prevWeekBtn" aria-label="Previous week">&larr; Prev Week</button>
@@ -376,7 +373,7 @@
     <section class="card">
       <h2>Request a Session</h2>
       <p class="muted" style="margin-top: 0;">
-        Requests are reviewed by email before a Google Meet link is sent. No student or parent details are ever displayed publicly.
+        Requests are sent directly to ridlerr@staff.myhcdsb.org for confirmation and Google Meet details.
       </p>
 
       <form id="bookingForm">
@@ -439,17 +436,25 @@
   </div>
 
   <script>
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbztIJ_HpnuIhABnmeS0tTvKRj9CVuwjly_06VY2mNuVE8AsQoeFdcMuYuc9hm-LMEbQCg/exec";
-    const INITIAL_MONDAY = "2026-12-21"; // Starts on Dec 21-23 holiday week
+    const WEB_APP_URL = "PASTE_YOUR_NEW_WEB_APP_URL_HERE";
+    const INITIAL_MONDAY = "2026-12-21";
+
+    // One-off date overrides (24-hour start hours, 60-min slots)
+    const DATE_OVERRIDES = {
+      "2026-12-21": [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+      "2026-12-22": [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+      "2026-12-23": [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    };
+
+    // Optional manual blocks: { "2026-12-21": ["10:00"] }
+    const BLOCKED_SLOTS = {};
 
     let weekStartDate = parseIsoDate(INITIAL_MONDAY);
     let selectedDateStr = INITIAL_MONDAY;
     let selectedStartTime = "";
-    const weekCache = new Map(); // dateStr -> slots[]
 
     const weekDaysEl = document.getElementById("weekDays");
     const weekLabelEl = document.getElementById("weekLabel");
-    const weekSubtextEl = document.getElementById("weekSubtext");
     const selectedDateHeadingEl = document.getElementById("selectedDateHeading");
     const slotNoticeEl = document.getElementById("slotNotice");
     const slotsGridEl = document.getElementById("slotsGrid");
@@ -473,58 +478,52 @@
       return copy;
     }
 
-    function fallbackSlotsForDate(dateStr) {
-      const dow = parseIsoDate(dateStr).getUTCDay();
-      if (dow === 1 || dow === 3) {
-        return [
-          { startTime: "16:00", label: "4:00 PM – 5:00 PM EST", available: true },
-          { startTime: "17:00", label: "5:00 PM – 6:00 PM EST", available: true },
-          { startTime: "18:00", label: "6:00 PM – 7:00 PM EST", available: true }
-        ];
-      }
-      return [];
+    function formatHourLabel(hour24) {
+      const fmt = (h) => {
+        const ampm = h >= 12 ? "PM" : "AM";
+        const h12 = h % 12 === 0 ? 12 : h % 12;
+        return `${h12}:00 ${ampm}`;
+      };
+      return `${fmt(hour24)} – ${fmt(hour24 + 1)} EST`;
     }
 
-    async function fetchSlotsForDate(dateStr) {
-      if (weekCache.has(dateStr)) return weekCache.get(dateStr);
-      try {
-        const res = await fetch(`${WEB_APP_URL}?action=availability&date=${encodeURIComponent(dateStr)}`, {
-          cache: "no-store"
-        });
-        const data = await res.json();
-        if (data && data.ok && Array.isArray(data.slots)) {
-          weekCache.set(dateStr, data.slots);
-          return data.slots;
-        }
-      } catch (err) {
-        // Safe fallback if network or redirect blocks live fetch
+    function getSlotsForDate(dateStr) {
+      let hours;
+      if (Object.prototype.hasOwnProperty.call(DATE_OVERRIDES, dateStr)) {
+        hours = DATE_OVERRIDES[dateStr];
+      } else {
+        const dow = parseIsoDate(dateStr).getUTCDay();
+        hours = (dow === 1 || dow === 3) ? [16, 17, 18] : [];
       }
-      const fallback = fallbackSlotsForDate(dateStr);
-      weekCache.set(dateStr, fallback);
-      return fallback;
+
+      const blocked = new Set(BLOCKED_SLOTS[dateStr] || []);
+      return hours.map((h) => {
+        const startTime = `${String(h).padStart(2, "0")}:00`;
+        return {
+          startTime,
+          label: formatHourLabel(h),
+          available: !blocked.has(startTime)
+        };
+      });
     }
 
     function formatWeekRange(startObj) {
       const endObj = addDays(startObj, 6);
-      const optsStart = { month: "short", day: "numeric", timeZone: "UTC" };
-      const optsEnd = { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" };
-      return `${startObj.toLocaleDateString("en-US", optsStart)} – ${endObj.toLocaleDateString("en-US", optsEnd)}`;
+      const startText = startObj.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+      const endText = endObj.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+      return `${startText} – ${endText}`;
     }
 
-    async function renderWeek() {
+    function renderWeek() {
       const days = Array.from({ length: 7 }, (_, i) => addDays(weekStartDate, i));
       const isoDays = days.map(toIsoDate);
 
       weekLabelEl.textContent = formatWeekRange(weekStartDate);
-      weekSubtextEl.textContent = "Checking live schedule...";
       weekDaysEl.innerHTML = "";
-
-      const allSlots = await Promise.all(isoDays.map(fetchSlotsForDate));
-      weekSubtextEl.textContent = "Click any day to view 1-hour EST slots.";
 
       days.forEach((dObj, idx) => {
         const iso = isoDays[idx];
-        const slots = allSlots[idx] || [];
+        const slots = getSlotsForDate(iso);
         const openCount = slots.filter(s => s.available).length;
 
         const btn = document.createElement("button");
@@ -555,7 +554,7 @@
     }
 
     function renderSlotsForSelectedDate() {
-      const slots = weekCache.get(selectedDateStr) || [];
+      const slots = getSlotsForDate(selectedDateStr);
       const dObj = parseIsoDate(selectedDateStr);
       selectedDateHeadingEl.textContent = dObj.toLocaleDateString("en-US", {
         weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: "UTC"
@@ -565,7 +564,7 @@
       timeSelectEl.innerHTML = `<option value="">Choose an available slot</option>`;
 
       if (slots.length === 0) {
-        slotNoticeEl.textContent = "No sessions scheduled this day — email ridlerr@staff.myhcdsb.org to ask.";
+        slotNoticeEl.textContent = "No sessions scheduled this day.";
         const p = document.createElement("p");
         p.className = "muted";
         p.style.margin = "4px 0 0";
@@ -574,9 +573,9 @@
         return;
       }
 
-      slotNoticeEl.textContent = "Confirmed bookings show as Unavailable.";
+      slotNoticeEl.textContent = "Select a 1-hour EST slot below.";
 
-      slots.forEach(slot => {
+      slots.forEach((slot) => {
         const btn = document.createElement("button");
         btn.type = "button";
         const isSelected = slot.available && slot.startTime === selectedStartTime;
@@ -600,9 +599,7 @@
         slotsGridEl.appendChild(btn);
       });
 
-      if (selectedStartTime) {
-        timeSelectEl.value = selectedStartTime;
-      }
+      if (selectedStartTime) timeSelectEl.value = selectedStartTime;
     }
 
     document.getElementById("prevWeekBtn").addEventListener("click", () => {
@@ -624,7 +621,7 @@
     dateInputEl.addEventListener("change", () => {
       if (!dateInputEl.value) return;
       const picked = parseIsoDate(dateInputEl.value);
-      const dow = (picked.getUTCDay() + 6) % 7; // Monday = 0
+      const dow = (picked.getUTCDay() + 6) % 7;
       weekStartDate = addDays(picked, -dow);
       selectedDateStr = dateInputEl.value;
       selectedStartTime = "";
@@ -641,8 +638,7 @@
       statusBoxEl.className = "status-box show";
       statusBoxEl.textContent = "Sending your session request...";
 
-      const fd = new FormData(formEl);
-      const payload = Object.fromEntries(fd.entries());
+      const payload = Object.fromEntries(new FormData(formEl).entries());
 
       try {
         const res = await fetch(WEB_APP_URL, {
@@ -657,11 +653,10 @@
           formEl.reset();
           dateInputEl.value = selectedDateStr;
           selectedStartTime = "";
-          weekCache.delete(selectedDateStr);
           renderWeek();
         } else {
           statusBoxEl.className = "status-box show err";
-          statusBoxEl.textContent = (data && data.error) || "Could not submit that request. Please try another slot.";
+          statusBoxEl.textContent = (data && data.error) || "Could not submit that request.";
         }
       } catch (err) {
         statusBoxEl.className = "status-box show err";
